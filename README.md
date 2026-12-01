@@ -12,4 +12,4 @@ Maintainer guide (how the table, the report script and the report form work toge
 
 Footnote numbers show their note on hover only with `content.footnote.tooltips` under `theme.features` in `mkdocs.yml`.
 
-Empty cells in FEL, MEL, Hi10, ASS/SSA and PGS have no result yet.
+Empty cells and ❓ both mean not tested yet, the same as the legend on the page.

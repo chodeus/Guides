@@ -6,7 +6,8 @@ An updated version of the test template for media player posts in the Discord su
 - `Media Player Device` is split into `Device` and `Player/Product`, which match the table headers and Tautulli's **Player** and **Product** fields.
 - `FLAC` is now `FLAC/PCM` to match the column, and the `DD/AC3` line has its colon back.
 - Subtitle tests should include Tautulli's `SUBTITLE` line in the results.
-- It's 2,275 characters, over Discord's 2,000-character limit without Nitro.
+- The `Tested Media Players table` line links the new page, which goes live once the table PR (TRaSH-Guides/Guides#2947) is merged.
+- It's 2,305 characters, over Discord's 2,000-character limit without Nitro.
 
 ```text
 Please use the following template to provide your test results to make it more uniform
@@ -30,7 +31,7 @@ Media information
 Which media files did you use for testing?
 If you don't use the guide naming scheme, we will need links to the media info of those files so we can see which audio and HDR formats the file has
 
-Tested Media Players table: <link to the new page>
+Tested Media Players table: https://trash-guides.info/Plex/tested-media-players/
 
 HDR Formats
 DV Profile 5: Fallout (2024) - S01E01 - The End [AMZN WEBDL-2160p][DV][EAC3 Atmos 5.1][h265]-FLUX
