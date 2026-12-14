@@ -44,7 +44,6 @@ document$.subscribe(function () {
       box.className = "media-players__notes";
       notes[0].before(box);
       box.append(...notes);
-      cell.style.setProperty("--media-players-notes", notes.length);
     }
   }
 
