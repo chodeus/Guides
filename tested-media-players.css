@@ -41,7 +41,7 @@
   display: inline-block;
   width: 0;
 }
-/* With several numbers, only the last takes no width, so they don't overlap */
+/* Without tested-media-players.js, only the last of several numbers takes no width, so they don't overlap */
 .md-typeset .media-players table:not([class]) td:nth-child(n + 3) sup:has(+ sup) {
   width: auto;
 }
