@@ -31,9 +31,9 @@
   vertical-align: bottom;
   box-shadow: inset 0 -1px 0 var(--md-typeset-table-color);
 }
-/* Keeps footnote numbers beside the result, with room for two digits */
+/* Keeps footnote numbers beside the result, with room for two digits, or for the count tested-media-players.js sets */
 .md-typeset .media-players table:not([class]) td:nth-child(n + 3) {
-  min-width: 3em;
+  min-width: max(3em, 2em + var(--media-players-notes, 0) * 1.8em);
   white-space: nowrap;
 }
 /* Footnote numbers take no width, so icons with and without one line up */
@@ -43,6 +43,15 @@
 }
 /* With several numbers, only the last takes no width, so they don't overlap */
 .md-typeset .media-players table:not([class]) td:nth-child(n + 3) sup:has(+ sup) {
+  width: auto;
+}
+/* tested-media-players.js puts several numbers in one zero-width box, so the icon stays centred */
+.md-typeset .media-players table:not([class]) td:nth-child(n + 3) .media-players__notes {
+  display: inline-block;
+  width: 0;
+  white-space: nowrap;
+}
+.md-typeset .media-players table:not([class]) td:nth-child(n + 3) .media-players__notes sup {
   width: auto;
 }
 /* Separates adjacent footnote numbers, or they read as one */
