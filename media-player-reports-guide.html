@@ -211,8 +211,8 @@ td:first-child { font-weight: 600; min-width: 11rem; }
         <h3>Writes the results into the table file</h3>
         <p>The workflow starts by itself when the issue opens. It changes the table file, <code>docs/Plex/tested-media-players.md</code>, on a new branch. Nothing changes on master or on the site yet.</p>
         <ul>
-          <li>It looks for a row with the same Device and the same Player/Product. If there is no such row, it adds a new row, sorted by Device.</li>
-          <li>It fills only empty cells and ❔ (untested) cells. If a cell already has ✅ or ❌ and the report has a different result, it does not change that cell. It lists the difference for a maintainer.</li>
+          <li>It looks for a row with the same Device and the same Player/Product. Capitals, spaces and punctuation do not count, but <code>+</code> does (AM6B+ is not AM6B). If there is no such row, it adds a new row, sorted by Device.</li>
+          <li>It fills only empty cells and ❔ (untested) cells. If a cell already has ✅ or ❌ and the report has a different result, it does not change that cell. It lists the difference for a maintainer. If a cell that it fills had a footnote, it lists that cell too, and it removes the footnote text when no other cell uses it.</li>
           <li>It adds a footnote that credits the tester: their name, their Discord post, the date, their TV or AVR (if they gave one), and a link to the issue. For each note the tester wrote about a result that it adds, it adds one more footnote.</li>
           <li>It checks that the table file still has the correct layout.</li>
         </ul>
@@ -222,6 +222,7 @@ td:first-child { font-weight: 600; min-width: 11rem; }
         <span class="actor">GitHub Actions</span>
         <h3>Opens a report pull request</h3>
         <p>The branch name is <code>feat/plex-media-player-report-issue-</code> followed by the issue number. The pull request lists every change. It ends with <code>Closes #</code> and the issue number, so merging it closes the issue. The workflow also starts the pre-commit check on the pull request, because master requires that check.</p>
+        <p>If the tester is not a member or collaborator and has never contributed to the repository, the pull request opens as a draft. GitHub does not merge a draft until a maintainer clicks <strong>Ready for review</strong>.</p>
       </li>
       <li class="step" data-actor="bot">
         <span class="actor">GitHub Actions</span>
@@ -232,6 +233,7 @@ td:first-child { font-weight: 600; min-width: 11rem; }
         <span class="actor">Maintainer</span>
         <h3>Reviews the report pull request</h3>
         <p>The maintainer opens the pull request on GitHub and checks the changes. Then the maintainer merges it, fixes the report, or rejects the report. See <a href="#actions">What to do with a report</a>.</p>
+        <p>Approve a report pull request and merge it immediately. Every change to the table on master builds the other report pull requests again, and GitHub then removes their approvals.</p>
       </li>
       <li class="step" data-actor="bot">
         <span class="actor">GitHub Actions</span>
@@ -295,12 +297,12 @@ td:first-child { font-weight: 600; min-width: 11rem; }
       <table class="stack">
         <thead><tr><th scope="col">If the report</th><th scope="col">Do this</th><th scope="col">What happens next</th></tr></thead>
         <tbody>
-          <tr><td>Is correct</td><td data-label="Do this">Merge the report pull request.</td><td data-label="What happens next">The table changes on master, the issue closes, and the workflow updates the other open report pull requests.</td></tr>
+          <tr><td>Is correct</td><td data-label="Do this">If the pull request is a draft, click <strong>Ready for review</strong> at the bottom of it. Then approve it and merge it immediately.</td><td data-label="What happens next">The table changes on master, the issue closes, and the workflow updates the other open report pull requests.</td></tr>
           <tr><td>Has a typing mistake or a wrong result</td><td data-label="Do this">Edit the issue. Do not edit the pull request (see the note below this table).</td><td data-label="What happens next">The workflow builds the pull request again from the issue, and it edits its comment on the issue.</td></tr>
-          <tr><td>Spells a device or player differently from the table</td><td data-label="Do this">Edit the issue. Copy the exact name from the table into the Device or Player/Product answer. If the name is close to a name in the table, the workflow's comment already asks "Did you mean …?"</td><td data-label="What happens next">The results go into the existing row, and no new row is added.</td></tr>
+          <tr><td>Spells a device or player differently from the table</td><td data-label="Do this">Edit the issue. Copy the exact name from the table into the Device or Player/Product answer. Names that differ only in capitals, spaces or punctuation already go into the existing row. If the name is close to a name in the table, the workflow's comment and the pull request start with a warning that asks "Did you mean …?"</td><td data-label="What happens next">The results go into the existing row, and no new row is added.</td></tr>
           <tr><td>Has a result that is different from the table</td><td data-label="Do this">Decide which result is correct. To keep the table's result, merge the pull request as it is. To use the report's result, change that cell yourself (see <a href="#table">Editing the table yourself</a>).</td><td data-label="What happens next">The workflow never changes a cell that already has ✅ or ❌.</td></tr>
           <tr><td>Is spam, a duplicate, or rejected</td><td data-label="Do this">Close the issue.</td><td data-label="What happens next">The workflow closes the pull request with a comment and deletes its branch. If you reopen the issue later, the workflow builds the pull request again.</td></tr>
-          <tr><td>Needs a fix from the tester</td><td data-label="Do this">Wait for the tester to edit the issue, or edit it yourself.</td><td data-label="What happens next">The workflow's comment tells the tester what to fix. No pull request opens until the report is fixed. If a pull request already exists, it keeps its earlier results.</td></tr>
+          <tr><td>Needs a fix from the tester</td><td data-label="Do this">Wait for the tester to edit the issue, or edit it yourself.</td><td data-label="What happens next">The workflow's comment tells the tester what to fix. No pull request opens until the report is fixed. If a pull request already exists, it keeps its earlier results. The workflow removes the <code>Type: Media Player Report</code> label until the report is fixed, so a change to the table does not build it again.</td></tr>
           <tr><td>Has a "Something went wrong" comment</td><td data-label="Do this">Click the "workflow run" link in the comment, and read the error in the log.</td><td data-label="What happens next">The cause is usually the layout of the table file: see <a href="#table">Editing the table yourself</a>. After you fix the cause, run the workflow again (see <a href="#rerun">Running the workflow yourself</a>).</td></tr>
         </tbody>
       </table>
@@ -329,6 +331,7 @@ Chromecast Google TV
     <ul class="rules">
       <li>Do not change the header row of the table.</li>
       <li>Each row of the table is on one line and has 22 cells. There are no empty lines inside the table.</li>
+      <li>The rows are sorted by Device, from A to Z. Capitals do not count.</li>
       <li>Every footnote that the table uses has a footnote text, and every footnote text is used. The footnote texts are in the same order as their first use in the table. If they are not, the footnote numbers on the page are out of order.</li>
       <li>There are no empty lines between footnote texts. There is one empty line before the abbreviations (the lines that start with <code>*[</code>).</li>
       <li>The line <code>///Footnotes Go Here///</code> stays below the table.</li>
@@ -339,6 +342,7 @@ Chromecast Google TV
         <tbody>
           <tr><td>line 31 is a table row after the table ended at line 29; remove the break above it</td><td data-label="How to fix it">Remove the empty line inside the table.</td></tr>
           <tr><td>the row for Roku Ultra 4640x has 21 cells instead of 22</td><td data-label="How to fix it">Add the missing <code>|</code> to that row.</td></tr>
+          <tr><td>the row for Apple TV (4K) must come before Zidoo/Z9X PRO, because rows are sorted by Device</td><td data-label="How to fix it">Move the row, so that the rows are sorted by Device from A to Z.</td></tr>
           <tr><td>footnote new-note is used but has no text</td><td data-label="How to fix it">Add a line <code>[^new-note]: …</code> below the <code>///Footnotes Go Here///</code> line, or remove <code>[^new-note]</code> from the table.</td></tr>
           <tr><td>footnote chromecast-dtsx has text but isn't used</td><td data-label="How to fix it">Remove that footnote text, or add <code>[^chromecast-dtsx]</code> back into the table.</td></tr>
           <tr><td>footnotes must be listed in the order they're first used</td><td data-label="How to fix it">Move the footnote text, so that the footnote texts are in the same order as in the table.</td></tr>
@@ -372,7 +376,7 @@ Chromecast Google TV
     <h2 id="facts-title">Other things to know</h2>
     <ul class="facts">
       <li>A pull request that GitHub Actions opens does not start other workflows. So the workflow starts the pre-commit check itself. Other pull request workflows do not run on report pull requests.</li>
-      <li>The workflow creates the <code>Type: Media Player Report</code> label when the first report arrives. The stale bot never closes issues that have this label.</li>
+      <li>The workflow creates the <code>Type: Media Player Report</code> label when the first report arrives, and removes it from a report that needs a fix. The stale bot never closes issues that have this label.</li>
       <li>The footnotes that the script adds have names that start with <code>report-</code> and the issue number, so you can see which footnotes came from a report.</li>
       <li>If the tester leaves Tested by empty, the credit uses their GitHub name. If the tester leaves Date of test empty, the credit uses the month when the issue was opened.</li>
       <li>When the workflow builds every open report pull request again, it handles at most 256 reports.</li>
